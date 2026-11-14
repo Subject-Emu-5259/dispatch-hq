@@ -17,6 +17,18 @@ export function currentVersion(): string {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '0.57.0',
+    date: '2026-11-14',
+    title: 'Admin console audit: bonus grants, broadcasts, maintenance, contests, promos',
+    items: [
+      'Admin console fixes (Reddit edition): bonus grants now work on large saved campaigns — the grant could not read saves over 200 KB and wrongly reported "no campaign save". Promo code redemption had the same blind spot and is fixed too.',
+      'Broadcasts now actually reach players: a founder broadcast used to report success while every inbox stayed empty and the notification bell never appeared. Broadcasts land in inboxes now, and PSAs show distinctly from notices.',
+      'Maintenance mode can no longer trap itself on: arming a past-date window used to flip maintenance on at the next check and refuse to turn off. Past dates are rejected, and turning maintenance off now clears a due window.',
+      'Contest and promo-code fixes: awards can no longer be given twice or to players who do not exist, overlapping contests can no longer double-count the same missions, and promo codes reject invalid limits and expiry dates instead of silently treating them as unlimited or never-expiring. Bug triage sorting and error messages are fixed too.',
+      'Web edition: no code changes in this version — the web admin console was audited and verified clean. This release keeps both editions on the same version number.',
+    ],
+  },
+  {
     version: '0.56.0',
     date: '2026-11-14',
     title: 'Chain skip + sentence auto-release: skip a stuck chain stage, sentences now end on their own',
