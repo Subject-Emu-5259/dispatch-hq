@@ -51,6 +51,7 @@ async function activeLoanCount(playerId: string): Promise<number> {
 
 // ── POST /api/alliances/loans/create — lend a unit to an alliance member ────
 loansRouter.post('/create', async (c) => {
+  await expireOverdueLoans().catch(() => 0); // lazy expiry — no timer (Neon idle-suspend)
   const lenderId = c.get('playerId');
   const body = await c.req.json<{
     borrowerId?: string;
@@ -242,6 +243,7 @@ loansRouter.post('/expire', async (c) => {
 
 // ── GET /api/alliances/loans — active loans for the current player ──────────
 loansRouter.get('/', async (c) => {
+  await expireOverdueLoans().catch(() => 0); // lazy expiry — no timer (Neon idle-suspend)
   const playerId = c.get('playerId');
   const membership = await getMembership(playerId);
   if (!membership) return c.json({ error: 'Not in an alliance' }, 403);
@@ -289,6 +291,7 @@ loansRouter.get('/', async (c) => {
 
 // ── GET /api/alliances/loans/all — all alliance loans (for roster display) ──
 loansRouter.get('/all', async (c) => {
+  await expireOverdueLoans().catch(() => 0); // lazy expiry — no timer (Neon idle-suspend)
   const playerId = c.get('playerId');
   const membership = await getMembership(playerId);
   if (!membership) return c.json({ error: 'Not in an alliance' }, 403);
