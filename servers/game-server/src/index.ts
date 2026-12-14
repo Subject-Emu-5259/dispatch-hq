@@ -56,7 +56,7 @@ app.get('/health', (c) => {
   return c.json({
     status: 'ok',
     game: 'Dispatch HQ',
-    version: '0.57.1',
+    version: '0.57.2',
     maintenance: getMaintenanceState(),
     signupGate: getSignupGateState(),
     timestamp: new Date().toISOString(),
