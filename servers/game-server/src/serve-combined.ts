@@ -128,7 +128,7 @@ app.get('/health', (c) => {
   return c.json({
     status: 'ok',
     game: 'Dispatch HQ',
-    version: '0.57.0',
+    version: '0.57.1',
     maintenance: getMaintenanceState(),
     signupGate: getSignupGateState(),
     timestamp: new Date().toISOString(),
@@ -371,7 +371,10 @@ const maintenanceSchedulerInterval = setInterval(() => void maintenanceScheduler
 maintenanceSchedulerInterval.unref?.();
 void maintenanceSchedulerTick();
 
-// Alliance loan expiry: mark overdue loans as expired every 5 minutes.
+// Alliance loan expiry: mark overdue loans as expired every 60 minutes.
+// Hourly (not 5-minute) so Neon compute can idle-suspend between ticks —
+// a DB write every 5 minutes kept it awake 24/7 and burned the free
+// CU-hour budget (~6.2 CU-hours/day at minimum compute).
 // The DB handles idempotency (only 'active' loans with expiresAt <= now).
 const loanExpiryInterval = setInterval(async () => {
   try {
@@ -380,7 +383,7 @@ const loanExpiryInterval = setInterval(async () => {
   } catch (err) {
     console.error('[loans] Expiry tick failed:', err);
   }
-}, 5 * 60_000);
+}, 60 * 60_000);
 loanExpiryInterval.unref?.();
 // Run once at boot to catch loans that expired while the server was down.
 void expireOverdueLoans().then((n) => {
